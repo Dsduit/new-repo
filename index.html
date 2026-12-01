@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pijlenteller</title>
+    <meta name="description" content="Boogschietscores bijhouden en statistieken bekijken" />
+    <meta name="theme-color" content="#f8faf0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11140f" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icoon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/basis.css" />
+    <link rel="stylesheet" href="css/componenten.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <main id="inhoud" tabindex="-1"></main>
+
+    <nav class="navigatiebalk" aria-label="Hoofdmenu" id="navigatie">
+      <a class="navigatiebalk__item" href="#/schieten" data-route="schieten">
+        <span class="navigatiebalk__indicator staatlaag">
+          <svg class="icoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-8c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z" /></svg>
+        </span>
+        Schieten
+      </a>
+      <a class="navigatiebalk__item" href="#/geschiedenis" data-route="geschiedenis">
+        <span class="navigatiebalk__indicator staatlaag">
+          <svg class="icoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" /></svg>
+        </span>
+        Geschiedenis
+      </a>
+      <a class="navigatiebalk__item" href="#/statistieken" data-route="statistieken">
+        <span class="navigatiebalk__indicator staatlaag">
+          <svg class="icoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" /></svg>
+        </span>
+        Statistieken
+      </a>
+    </nav>
+  </body>
+</html>

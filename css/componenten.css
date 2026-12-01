@@ -1,0 +1,959 @@
+/* Componenten in Material 3 Expressive-stijl */
+
+/* ---------- Iconen ---------- */
+.icoon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* ---------- Statuslaag (hover/druk) en ripple voor alles wat tikbaar is ---------- */
+.staatlaag {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.staatlaag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--duur-effect) var(--easing-effect);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .staatlaag:hover::before {
+    opacity: var(--staat-hover);
+  }
+}
+.staatlaag:active::before {
+  opacity: var(--staat-druk);
+}
+/* De ripple wordt door js/ui/beweging.js toegevoegd. */
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.12;
+  pointer-events: none;
+  transform: scale(0);
+}
+
+/* ---------- Bovenbalk (top app bar) ---------- */
+.app-balk {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-1);
+  min-height: 64px;
+  padding: calc(var(--ruimte-2) + env(safe-area-inset-top)) var(--ruimte-2) var(--ruimte-2) var(--ruimte-4);
+  background: var(--md-sys-color-surface);
+  transition: background-color var(--duur-effect) var(--easing-effect);
+}
+/* Bij scrollen krijgt de balk een eigen kleur, zodat je ziet dat de inhoud eronder doorschuift. */
+.app-balk--gescrold {
+  background: var(--md-sys-color-surface-container);
+}
+.app-balk:has(> .icoonknop:first-child) {
+  padding-left: var(--ruimte-1);
+}
+.app-balk__tekst {
+  flex: 1;
+  min-width: 0;
+}
+.app-balk__titel {
+  font: var(--type-title-large);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-balk__sub {
+  font: var(--type-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ---------- Knoppen ---------- */
+/* Ronde knoppen worden hoekiger zolang je erop drukt (vormverandering, M3 Expressive). */
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ruimte-2);
+  min-height: var(--tikvlak);
+  padding: 0 var(--ruimte-5);
+  border: 0;
+  border-radius: calc(var(--tikvlak) / 2);
+  font: var(--type-label-large);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  transition: border-radius var(--duur-snel) var(--easing-veer);
+}
+.knop:active:not(:disabled) {
+  border-radius: var(--vorm-s);
+}
+.knop .icoon {
+  width: 20px;
+  height: 20px;
+  margin-left: calc(var(--ruimte-2) * -1);
+}
+.knop--gevuld {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.knop--tonaal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.knop--omlijnd {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.knop--tekst {
+  padding: 0 var(--ruimte-3);
+}
+.knop--gevaar-tekst {
+  padding: 0 var(--ruimte-3);
+  color: var(--md-sys-color-error);
+}
+.knop--groot {
+  min-height: 56px;
+  border-radius: 28px;
+  font: var(--type-title-medium);
+}
+.knop--groot:active:not(:disabled) {
+  border-radius: var(--vorm-m);
+}
+.knop--breed {
+  width: 100%;
+}
+.knop:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.icoonknop {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tikvlak);
+  height: var(--tikvlak);
+  flex: none;
+  border: 0;
+  border-radius: calc(var(--tikvlak) / 2);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-radius var(--duur-snel) var(--easing-veer);
+}
+.icoonknop:active:not(:disabled) {
+  border-radius: var(--vorm-m);
+}
+.icoonknop--tonaal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.icoonknop:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+/* ---------- Knopgroep (connected button group, vervangt segmentknoppen) ---------- */
+.knopgroep {
+  --binnen: var(--vorm-s);
+  --rond: calc(var(--tikvlak) / 2);
+  display: flex;
+  gap: 2px;
+}
+.knopgroep__knop {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tikvlak);
+  padding: 0 var(--ruimte-4);
+  border-radius: var(--binnen);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--type-label-large);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-radius var(--duur-snel) var(--easing-veer),
+    background-color var(--duur-effect) var(--easing-effect),
+    color var(--duur-effect) var(--easing-effect);
+}
+.knopgroep__knop:first-child {
+  border-radius: var(--rond) var(--binnen) var(--binnen) var(--rond);
+}
+.knopgroep__knop:last-child {
+  border-radius: var(--binnen) var(--rond) var(--rond) var(--binnen);
+}
+.knopgroep__knop:active {
+  --binnen: var(--vorm-xs);
+}
+/* De gekozen knop wordt helemaal rond. */
+.knopgroep__knop:has(input:checked) {
+  border-radius: var(--rond);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.knopgroep__knop input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.knopgroep__knop:has(input:focus-visible) {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Navigatiebalk (flexible navigation bar, 64 px) ---------- */
+.navigatiebalk {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--md-sys-color-surface-container);
+}
+.navigatiebalk__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ruimte-1);
+  min-height: 64px;
+  padding: 6px 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--type-label-medium);
+  text-decoration: none;
+}
+.navigatiebalk__indicator {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+}
+/* De pil achter het actieve icoon groeit vanuit het midden open. */
+.navigatiebalk__indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--md-sys-color-secondary-container);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    transform var(--duur-snel) var(--easing-veer),
+    opacity var(--duur-effect) var(--easing-effect);
+}
+.navigatiebalk__item[aria-current='page'] {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+.navigatiebalk__item[aria-current='page'] .navigatiebalk__indicator {
+  color: var(--md-sys-color-on-secondary-container);
+}
+.navigatiebalk__item[aria-current='page'] .navigatiebalk__indicator::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.navigatiebalk__item:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- Kaarten ---------- */
+.kaart {
+  padding: var(--ruimte-4);
+  border-radius: var(--vorm-l);
+  background: var(--md-sys-color-surface-container);
+}
+.kaart__titel {
+  font: var(--type-title-medium);
+  margin-bottom: var(--ruimte-3);
+}
+.kaart__tekst {
+  font: var(--type-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: var(--ruimte-3);
+}
+.knoppenrij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruimte-2);
+}
+
+/* ---------- Kengetallen ---------- */
+.kengetallen {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--ruimte-2);
+}
+.kengetal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--ruimte-4);
+  border-radius: var(--vorm-l);
+  background: var(--md-sys-color-surface-container);
+}
+.kengetal__waarde {
+  font: var(--type-headline-medium-nadruk);
+  font-variant-numeric: tabular-nums;
+}
+.kengetal__label {
+  font: var(--type-label-large);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.kengetal__extra {
+  font: var(--type-body-small);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.kengetal--groot {
+  grid-column: 1 / -1;
+  border-radius: var(--vorm-xl);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.kengetal--groot .kengetal__waarde {
+  font: var(--type-display-small-nadruk);
+  font-variant-numeric: tabular-nums;
+}
+.kengetal--groot .kengetal__label,
+.kengetal--groot .kengetal__extra {
+  color: inherit;
+}
+
+/* Compacte rij kengetallen (tussenstand tijdens schieten) */
+.tussenstand {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ruimte-1);
+  padding: var(--ruimte-2);
+  border-radius: var(--vorm-xl);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  text-align: center;
+}
+.tussenstand > div {
+  padding: var(--ruimte-1) 0;
+  border-radius: var(--vorm-l);
+}
+.tussenstand__waarde {
+  display: block;
+  font: var(--type-headline-small-nadruk);
+  font-variant-numeric: tabular-nums;
+}
+.tussenstand__label {
+  font: var(--type-label-medium);
+}
+
+/* ---------- Formulieren ---------- */
+.formulier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-5);
+}
+.veld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.veld__label {
+  padding: 0;
+  font: var(--type-title-small);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Omlijnd tekstveld met het label in de rand (outlined text field) */
+.tekstveld {
+  position: relative;
+}
+.tekstveld__label {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  z-index: 1;
+  padding: 0 4px;
+  transform: translateY(-50%);
+  background: var(--md-sys-color-surface);
+  font: var(--type-body-small);
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+  transition: color var(--duur-effect) var(--easing-effect);
+}
+.tekstveld:focus-within .tekstveld__label {
+  color: var(--md-sys-color-primary);
+}
+.invoer {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--ruimte-4);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--vorm-xs);
+  background: transparent;
+  font: var(--type-body-large);
+}
+.invoer:focus-visible {
+  outline: none;
+  border: 2px solid var(--md-sys-color-primary);
+  padding: 0 calc(var(--ruimte-4) - 1px);
+}
+select.invoer {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select.invoer option {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+/* Teller met min/plus */
+.teller {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-3);
+}
+.teller__waarde {
+  min-width: 3ch;
+  text-align: center;
+  font: var(--type-headline-small-nadruk);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filterchips: zichtbaar 32 px hoog, tikvlak 48 px. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ruimte-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tikvlak);
+  cursor: pointer;
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.chip__vorm {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--ruimte-4);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--vorm-s);
+  font: var(--type-label-large);
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    padding var(--duur-snel) var(--easing-veer),
+    background-color var(--duur-effect) var(--easing-effect),
+    border-color var(--duur-effect) var(--easing-effect);
+}
+/* Het vinkje schuift in beeld als de chip gekozen wordt. */
+.chip__vorm .icoon {
+  width: 0;
+  height: 18px;
+  margin-right: 0;
+  opacity: 0;
+  transition:
+    width var(--duur-snel) var(--easing-veer),
+    margin var(--duur-snel) var(--easing-veer),
+    opacity var(--duur-effect) var(--easing-effect);
+}
+.chip:has(input:checked) .chip__vorm {
+  padding-left: var(--ruimte-2);
+  border-color: transparent;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.chip:has(input:checked) .chip__vorm .icoon {
+  width: 18px;
+  margin-right: var(--ruimte-2);
+  opacity: 1;
+}
+.chip:has(input:focus-visible) .chip__vorm {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Lijsten (gegroepeerd, M3 Expressive) ---------- */
+.lijst {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lijstitem {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-4);
+  min-height: 72px;
+  padding: var(--ruimte-3) var(--ruimte-4);
+  border-radius: var(--vorm-xs);
+  background: var(--md-sys-color-surface-container);
+  color: inherit;
+  text-decoration: none;
+}
+.lijst > li:first-child > .lijstitem {
+  border-top-left-radius: var(--vorm-l);
+  border-top-right-radius: var(--vorm-l);
+}
+.lijst > li:last-child > .lijstitem {
+  border-bottom-left-radius: var(--vorm-l);
+  border-bottom-right-radius: var(--vorm-l);
+}
+.lijstitem__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--vorm-rond);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font: var(--type-title-small);
+}
+.lijstitem__avatar--outdoor {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.lijstitem__tekst {
+  flex: 1;
+  min-width: 0;
+}
+.lijstitem__titel {
+  font: var(--type-title-medium);
+}
+.lijstitem__sub {
+  display: block;
+  font: var(--type-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.lijstitem__score {
+  text-align: right;
+  font: var(--type-title-large-nadruk);
+  font-variant-numeric: tabular-nums;
+}
+.lijstitem__score small {
+  font: var(--type-body-small);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.lijstkop {
+  margin: var(--ruimte-2) 0 calc(var(--ruimte-2) * -1);
+  font: var(--type-title-small);
+  color: var(--md-sys-color-primary);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px var(--ruimte-2);
+  border-radius: var(--vorm-s);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  font: var(--type-label-medium);
+  vertical-align: middle;
+}
+
+/* ---------- Scores ---------- */
+.ring-goud {
+  background: var(--ring-goud);
+  color: var(--ring-op-goud);
+}
+.ring-rood {
+  background: var(--ring-rood);
+  color: var(--ring-op-rood);
+}
+.ring-blauw {
+  background: var(--ring-blauw);
+  color: var(--ring-op-blauw);
+}
+.ring-zwart {
+  background: var(--ring-zwart);
+  color: var(--ring-op-zwart);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+}
+.ring-wit {
+  background: var(--ring-wit);
+  color: var(--ring-op-wit);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+}
+.ring-mis {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+}
+
+.scorechip {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--vorm-rond);
+  font: var(--type-label-large);
+  font-variant-numeric: tabular-nums;
+}
+.pijlvak {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--vorm-rond);
+  border: 2px dashed var(--md-sys-color-outline-variant);
+}
+.pijlrij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Lijst met afgeronde series tijdens het schieten */
+.serielijst {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.serierij {
+  display: grid;
+  grid-template-columns: 2.5ch 1fr auto;
+  align-items: center;
+  gap: var(--ruimte-3);
+  padding: var(--ruimte-2) var(--ruimte-3);
+  border-radius: var(--vorm-xs);
+  background: var(--md-sys-color-surface-container-low);
+}
+.serierij:first-child {
+  border-top-left-radius: var(--vorm-l);
+  border-top-right-radius: var(--vorm-l);
+}
+.serierij:last-child {
+  border-bottom-left-radius: var(--vorm-l);
+  border-bottom-right-radius: var(--vorm-l);
+}
+.serierij__nummer {
+  font: var(--type-label-large);
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: right;
+}
+.serierij__som {
+  text-align: right;
+  font: var(--type-title-medium);
+  font-variant-numeric: tabular-nums;
+}
+.serierij__som small {
+  display: block;
+  font: var(--type-body-small);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ---------- Scoretoetsenbord ---------- */
+.toetsenbord-zone {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: auto;
+  padding: var(--ruimte-3) var(--ruimte-4) var(--ruimte-4);
+  border-radius: var(--vorm-xl) var(--vorm-xl) 0 0;
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 0.08);
+}
+.toetsenbord-zone > * {
+  max-width: var(--max-breedte);
+  margin-inline: auto;
+}
+.huidige-serie {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-3);
+  margin-bottom: var(--ruimte-3);
+}
+.huidige-serie__label {
+  font: var(--type-title-small);
+  color: var(--md-sys-color-on-surface-variant);
+  min-width: 7ch;
+}
+.huidige-serie .pijlrij {
+  flex: 1;
+}
+.toetsenbord {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ruimte-2);
+}
+/* Vierkante knoppen worden ronder en iets kleiner zolang je drukt, en veren terug. */
+.scoreknop {
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--vorm-l);
+  font: 500 1.375rem/1 var(--md-ref-typeface);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    transform var(--duur-snel) var(--easing-veer),
+    border-radius var(--duur-snel) var(--easing-veer);
+}
+.scoreknop:active {
+  transform: scale(0.94);
+  border-radius: 28px;
+}
+@media (max-height: 640px) {
+  .scoreknop {
+    min-height: 48px;
+  }
+}
+
+/* ---------- Animaties bij het invoeren ---------- */
+@keyframes plop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+.plop {
+  animation: plop var(--duur-snel) var(--easing-veer) both;
+}
+@keyframes serie-in {
+  from {
+    transform: translateY(56px) scale(0.96);
+    opacity: 0;
+  }
+}
+.serierij--nieuw {
+  animation: serie-in var(--duur-middel) var(--easing-veer) both;
+}
+@keyframes flits {
+  30% {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
+    transform: scale(1.08);
+  }
+}
+.flits {
+  animation: flits 600ms var(--easing-effect);
+}
+
+/* ---------- Tabel ---------- */
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-body-medium);
+}
+.tabel th {
+  padding: var(--ruimte-2);
+  text-align: left;
+  font: var(--type-label-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.tabel td {
+  padding: var(--ruimte-2);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+.tabel tr:last-child td {
+  border-bottom: 0;
+}
+.tabel .rechts {
+  text-align: right;
+}
+.tabel .pijlrij {
+  gap: 4px;
+}
+.tabel .scorechip {
+  width: 28px;
+  height: 28px;
+  font: var(--type-label-medium);
+}
+
+/* ---------- Grafiek ---------- */
+.grafiek {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.grafiek__raster {
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 1;
+}
+.grafiek__as-tekst {
+  fill: var(--md-sys-color-on-surface-variant);
+  font: 400 11px var(--md-ref-typeface);
+}
+.grafiek__lijn {
+  fill: none;
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.grafiek__vlak {
+  fill: var(--md-sys-color-primary);
+  opacity: 0.12;
+}
+.grafiek__punt {
+  fill: var(--md-sys-color-surface-container);
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.grafiek__punt--actief {
+  fill: var(--md-sys-color-primary);
+}
+.grafiek__markering {
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.grafiek__uitleg {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--ruimte-2);
+  margin-top: var(--ruimte-2);
+  font: var(--type-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.grafiek__uitleg strong {
+  font: var(--type-title-large-nadruk);
+  color: var(--md-sys-color-on-surface);
+}
+.grafiek-kop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ruimte-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--ruimte-3);
+}
+.grafiek-kop .kaart__titel {
+  margin: 0;
+}
+.grafiek-kop .knopgroep {
+  flex: 0 1 240px;
+}
+
+/* ---------- Lege staat ---------- */
+.leeg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ruimte-3);
+  padding: var(--ruimte-6) var(--ruimte-4);
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+/* Alleen het grote decoratieve icoon, niet de iconen in knoppen */
+.leeg > .icoon {
+  width: 48px;
+  height: 48px;
+  color: var(--md-sys-color-primary);
+}
+.leeg__titel {
+  font: var(--type-title-large);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* ---------- Dialoog ---------- */
+.dialoog {
+  width: min(560px, calc(100% - 48px));
+  padding: var(--ruimte-5);
+  border: 0;
+  border-radius: var(--vorm-xl);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--elevatie-3);
+  transition:
+    opacity var(--duur-effect) var(--easing-effect),
+    transform var(--duur-snel) var(--easing-veer);
+}
+.dialoog::backdrop {
+  background: rgb(0 0 0 / 0.32);
+  transition: background-color var(--duur-effect) var(--easing-effect);
+}
+/* Binnenkomen: kleiner en doorzichtig naar normaal. */
+@starting-style {
+  .dialoog[open] {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.9);
+  }
+  .dialoog[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+.dialoog__titel {
+  font: var(--type-headline-small);
+  margin-bottom: var(--ruimte-4);
+}
+.dialoog__tekst {
+  font: var(--type-body-medium);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.dialoog__acties {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ruimte-1);
+  margin-top: var(--ruimte-5);
+}
+
+/* ---------- Melding (snackbar) ---------- */
+.melding {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-2);
+  width: min(560px, calc(100% - 32px));
+  min-height: 48px;
+  padding: var(--ruimte-1) var(--ruimte-2) var(--ruimte-1) var(--ruimte-4);
+  border-radius: var(--vorm-xs);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  font: var(--type-body-medium);
+  box-shadow: var(--elevatie-3);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duur-effect) var(--easing-effect),
+    transform var(--duur-snel) var(--easing-veer);
+}
+.melding--zichtbaar {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.melding__tekst {
+  flex: 1;
+  padding: 10px 0;
+}
+.melding__actie {
+  color: var(--md-sys-color-inverse-primary);
+}

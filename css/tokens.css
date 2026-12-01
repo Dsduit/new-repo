@@ -1,0 +1,150 @@
+/*
+  Design tokens volgens Material Design 3.
+  De kleurrollen volgen de officiële M3-namen (--md-sys-color-*), zodat ze
+  direct terug te vinden zijn in de Material-specificatie.
+  Kleurschema afgeleid van een groene bronkleur (#386A20).
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* Kleuren — licht */
+  --md-sys-color-primary: #386a20;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #b7f397;
+  --md-sys-color-on-primary-container: #042100;
+  --md-sys-color-secondary: #55624c;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d9e7cb;
+  --md-sys-color-on-secondary-container: #131f0d;
+  --md-sys-color-tertiary: #386666;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #bbebeb;
+  --md-sys-color-on-tertiary-container: #002020;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #f8faf0;
+  --md-sys-color-on-surface: #191d16;
+  --md-sys-color-on-surface-variant: #43483e;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f2f5ea;
+  --md-sys-color-surface-container: #ecefe4;
+  --md-sys-color-surface-container-high: #e6e9df;
+  --md-sys-color-surface-container-highest: #e1e4d9;
+  --md-sys-color-outline: #74796d;
+  --md-sys-color-outline-variant: #c4c8ba;
+  --md-sys-color-inverse-surface: #2e322b;
+  --md-sys-color-inverse-on-surface: #eff2e7;
+  --md-sys-color-inverse-primary: #9cd67d;
+  --md-sys-color-scrim: #000000;
+
+  /* Blazoenkleuren (World Archery), gelijk in licht en donker */
+  --ring-goud: #ffe552;
+  --ring-op-goud: #1f1b00;
+  --ring-rood: #d41f26;
+  --ring-op-rood: #ffffff;
+  --ring-blauw: #00a2e8;
+  --ring-op-blauw: #00131f;
+  --ring-zwart: #262626;
+  --ring-op-zwart: #ffffff;
+  --ring-wit: #ffffff;
+  --ring-op-wit: #1a1a1a;
+
+  /* Typografie (M3-typeschaal) */
+  --md-ref-typeface: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --type-display-small: 400 2.25rem/2.75rem var(--md-ref-typeface);
+  --type-headline-medium: 400 1.75rem/2.25rem var(--md-ref-typeface);
+  --type-headline-small: 400 1.5rem/2rem var(--md-ref-typeface);
+  --type-title-large: 400 1.375rem/1.75rem var(--md-ref-typeface);
+  --type-title-medium: 500 1rem/1.5rem var(--md-ref-typeface);
+  --type-title-small: 500 0.875rem/1.25rem var(--md-ref-typeface);
+  --type-body-large: 400 1rem/1.5rem var(--md-ref-typeface);
+  --type-body-medium: 400 0.875rem/1.25rem var(--md-ref-typeface);
+  --type-body-small: 400 0.75rem/1rem var(--md-ref-typeface);
+  --type-label-large: 500 0.875rem/1.25rem var(--md-ref-typeface);
+  --type-label-medium: 500 0.75rem/1rem var(--md-ref-typeface);
+
+  /* Vormen (hoekafronding) */
+  --vorm-xs: 4px;
+  --vorm-s: 8px;
+  --vorm-m: 12px;
+  --vorm-l: 16px;
+  --vorm-xl: 28px;
+  --vorm-rond: 999px;
+
+  /* Ruimte */
+  --ruimte-1: 4px;
+  --ruimte-2: 8px;
+  --ruimte-3: 12px;
+  --ruimte-4: 16px;
+  --ruimte-5: 24px;
+  --ruimte-6: 32px;
+
+  /* Elevatie */
+  --elevatie-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --elevatie-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --elevatie-3: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
+
+  /* Statuslagen (hover/druk), als dekking van de inhoudskleur */
+  --staat-hover: 0.08;
+  --staat-focus: 0.1;
+  --staat-druk: 0.1;
+
+  /* Beweging */
+  --beweging-kort: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --beweging-middel: 300ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Veren (M3 Expressive). Ruimtelijk: positie, grootte en vorm, met lichte
+     doorschot. Effect: kleur en doorzichtigheid, zonder doorschot. */
+  --easing-veer: linear(0, 0.13 4.5%, 0.45 11%, 0.78 19%, 0.96 27%, 1.04 35%, 1.06 42%, 1.04 52%, 1.01 64%, 1);
+  --easing-effect: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --duur-snel: 350ms;
+  --duur-middel: 500ms;
+  --duur-effect: 200ms;
+
+  /* Nadrukstijlen (M3 Expressive emphasized) voor kerncijfers */
+  --type-display-small-nadruk: 500 2.25rem/2.75rem var(--md-ref-typeface);
+  --type-headline-medium-nadruk: 500 1.75rem/2.25rem var(--md-ref-typeface);
+  --type-headline-small-nadruk: 500 1.5rem/2rem var(--md-ref-typeface);
+  --type-title-large-nadruk: 500 1.375rem/1.75rem var(--md-ref-typeface);
+
+  /* Maten */
+  --tikvlak: 48px;
+  --max-breedte: 640px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: #9cd67d;
+    --md-sys-color-on-primary: #0c3900;
+    --md-sys-color-primary-container: #20510a;
+    --md-sys-color-on-primary-container: #b7f397;
+    --md-sys-color-secondary: #bdcbb0;
+    --md-sys-color-on-secondary: #283420;
+    --md-sys-color-secondary-container: #3e4a35;
+    --md-sys-color-on-secondary-container: #d9e7cb;
+    --md-sys-color-tertiary: #a0cfcf;
+    --md-sys-color-on-tertiary: #003737;
+    --md-sys-color-tertiary-container: #1e4e4e;
+    --md-sys-color-on-tertiary-container: #bbebeb;
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffdad6;
+    --md-sys-color-surface: #11140f;
+    --md-sys-color-on-surface: #e1e4d9;
+    --md-sys-color-on-surface-variant: #c4c8ba;
+    --md-sys-color-surface-container-lowest: #0c0f0a;
+    --md-sys-color-surface-container-low: #191d16;
+    --md-sys-color-surface-container: #1d211a;
+    --md-sys-color-surface-container-high: #282b24;
+    --md-sys-color-surface-container-highest: #32362f;
+    --md-sys-color-outline: #8e9286;
+    --md-sys-color-outline-variant: #43483e;
+    --md-sys-color-inverse-surface: #e1e4d9;
+    --md-sys-color-inverse-on-surface: #2e322b;
+    --md-sys-color-inverse-primary: #386a20;
+  }
+}

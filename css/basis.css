@@ -1,0 +1,181 @@
+/* Basisstijlen en paginalay-out */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font: var(--type-body-large);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  /* relative: absoluut gepositioneerde elementen (zoals .alleen-schermlezer)
+     blijven binnen het scrollgebied en laten de pagina niet meescrollen. */
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--md-sys-color-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.cijfers {
+  font-variant-numeric: tabular-nums;
+}
+
+.alleen-schermlezer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Een scherm vult minstens de hoogte van main, zodat een
+   toetsenbord met position: sticky onderaan kan staan. */
+.scherm {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scherm__inhoud {
+  width: 100%;
+  max-width: var(--max-breedte);
+  margin-inline: auto;
+  padding: var(--ruimte-2) var(--ruimte-4) var(--ruimte-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-4);
+}
+
+/* ---------- Schermovergangen (View Transitions API) ----------
+   app.js zet data-overgang op <html>:
+   'wissel'  = tussen tabbladen (fade through)
+   'vooruit' / 'terug' = lijst <-> detail (shared axis Z) */
+main {
+  view-transition-name: inhoud;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+:root[data-overgang='wissel']::view-transition-old(inhoud) {
+  animation: 90ms var(--easing-effect) both vervaag-uit;
+}
+:root[data-overgang='wissel']::view-transition-new(inhoud) {
+  animation: 210ms var(--easing-effect) 90ms both vervaag-in-groei;
+}
+:root[data-overgang='vooruit']::view-transition-old(inhoud) {
+  animation: 300ms cubic-bezier(0.2, 0, 0, 1) both naar-voren-weg;
+}
+:root[data-overgang='vooruit']::view-transition-new(inhoud) {
+  animation: 300ms cubic-bezier(0.2, 0, 0, 1) both naar-voren-komt;
+}
+:root[data-overgang='terug']::view-transition-old(inhoud) {
+  animation: 300ms cubic-bezier(0.2, 0, 0, 1) both naar-achter-weg;
+}
+:root[data-overgang='terug']::view-transition-new(inhoud) {
+  animation: 300ms cubic-bezier(0.2, 0, 0, 1) both naar-achter-komt;
+}
+@keyframes vervaag-uit {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vervaag-in-groei {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes naar-voren-weg {
+  60%,
+  to {
+    opacity: 0;
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes naar-voren-komt {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 0;
+  }
+}
+@keyframes naar-achter-weg {
+  60%,
+  to {
+    opacity: 0;
+  }
+  to {
+    transform: scale(0.8);
+  }
+}
+@keyframes naar-achter-komt {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  30% {
+    opacity: 0;
+  }
+}
+
+/* Lege plaatshouders (bv. als er geen afstandfilter is) nemen geen ruimte in. */
+.scherm__inhoud > :empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
